@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Award, CheckCircle2, Lock, Target } from 'lucide-react';
+import { Check, Lock } from 'lucide-react';
 import {
   PREDICTION_BUCKETS,
   type LeaderboardEntry,
@@ -18,6 +18,12 @@ interface PredictionsPanelProps {
   onRequireAuth: () => void;
   onLeaderboardRefresh: () => void;
 }
+
+const BUCKET_DESC: Record<PredictionBucket, string> = {
+  '0-5': 'Tight over',
+  '6-10': 'Steady over',
+  '11+': 'Big over',
+};
 
 export function PredictionsPanel({
   matchId,
@@ -65,14 +71,10 @@ export function PredictionsPanel({
     setSubmitting(true);
     setFeedback(null);
     try {
-      await api.submitPrediction(matchId, {
-        innings: openInnings,
-        over: openOver,
-        bucket,
-      });
+      await api.submitPrediction(matchId, { innings: openInnings, over: openOver, bucket });
       setFeedback({
         kind: 'ok',
-        text: `Locked in ${bucket} runs for Innings ${openInnings}, Over ${openOver}!`,
+        text: `Saved ${bucket} runs for Innings ${openInnings}, Over ${openOver}.`,
       });
       await loadMine();
       onLeaderboardRefresh();
@@ -88,32 +90,34 @@ export function PredictionsPanel({
 
   return (
     <div className="space-y-4">
-      {/* Next over prediction card */}
-      <section aria-label="Over predictions" className="rounded-2xl border border-white/10 bg-[#0e1524] p-4">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Target className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-            <h2 className="font-display text-sm font-semibold text-white">Predict Next Over</h2>
-          </div>
-          <span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[10px] text-slate-300">
-            10 pts exact · 3 pts close
-          </span>
+      <section aria-label="Over predictions" className="card p-4">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <h2 className="text-sm font-semibold text-[var(--ink)]">Next-Over Prediction</h2>
+          <span className="font-mono text-[10px] text-[var(--ink-muted)]">10 exact · 3 close</span>
         </div>
 
         {openInnings && openOver ? (
           <div className="mt-3">
-            <p className="text-xs text-slate-300">
-              How many runs in <strong className="text-white">Innings {openInnings}, Over {openOver}</strong>?{' '}
-              <span className="text-slate-500">(Locks on first ball)</span>
-            </p>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[var(--ink-secondary)]">
+                Innings <strong className="text-[var(--ink)]">{openInnings}</strong>, Over{' '}
+                <strong className="text-[var(--ink)]">{openOver}</strong>
+              </span>
+              <span className="font-mono text-[10px] text-[var(--warn)]">Locks on ball 1</span>
+            </div>
 
             {existingForOpenOver ? (
-              <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2.5 text-xs text-emerald-200">
-                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <div
+                className="mt-3 flex items-center gap-2 rounded-[8px] border px-3 py-2.5 text-xs"
+                style={{
+                  backgroundColor: 'var(--good-soft)',
+                  borderColor: 'var(--good)',
+                  color: 'var(--good)',
+                }}
+              >
+                <Check className="h-4 w-4 shrink-0" />
                 <span>
-                  Your pick for Over {openOver}:{' '}
-                  <strong className="font-mono text-white">{existingForOpenOver.bucket} runs</strong>.
-                  Waiting for the over to finish!
+                  Locked <strong>{existingForOpenOver.bucket}</strong> runs for Over {openOver}. Scored automatically when the over ends.
                 </span>
               </div>
             ) : (
@@ -124,27 +128,25 @@ export function PredictionsPanel({
                     type="button"
                     disabled={submitting}
                     onClick={() => void submitPick(bucket)}
-                    className="group rounded-xl border border-white/10 bg-white/5 px-2 py-3 text-center transition hover:border-emerald-400/60 hover:bg-emerald-500/15 disabled:opacity-50"
+                    className="rounded-[8px] border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-3 text-center transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] disabled:opacity-50"
                   >
-                    <div className="font-mono text-base font-bold text-white group-hover:text-emerald-300">
-                      {bucket}
-                    </div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">runs</div>
+                    <div className="font-mono text-base font-bold text-[var(--ink)]">{bucket}</div>
+                    <div className="mt-0.5 text-[10px] text-[var(--ink-muted)]">{BUCKET_DESC[bucket]}</div>
                   </button>
                 ))}
               </div>
             )}
 
             {!user && (
-              <p className="mt-2.5 text-[11px] text-slate-400">
-                Tap a bucket to sign in and lock your pick.
+              <p className="mt-2.5 text-[11px] text-[var(--ink-muted)]">
+                Select a bucket to sign in and submit your pick.
               </p>
             )}
           </div>
         ) : (
-          <div className="mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs text-slate-400">
-            <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
-            All overs in this game are locked. Next game starts automatically!
+          <div className="mt-3 flex items-center gap-2 well px-3 py-2.5 text-xs text-[var(--ink-muted)]">
+            <Lock className="h-3.5 w-3.5 shrink-0" />
+            All overs in this game are locked. Next game begins automatically.
           </div>
         )}
 
@@ -152,48 +154,34 @@ export function PredictionsPanel({
           <p
             role="status"
             aria-live="polite"
-            className={`mt-2.5 rounded-lg px-3 py-1.5 text-xs ${
+            className="mt-2.5 rounded-[8px] border px-3 py-2 text-xs"
+            style={
               feedback.kind === 'ok'
-                ? 'bg-emerald-500/15 text-emerald-200 border border-emerald-500/30'
-                : 'bg-rose-500/15 text-rose-200 border border-rose-500/30'
-            }`}
+                ? { backgroundColor: 'var(--good-soft)', borderColor: 'var(--good)', color: 'var(--good)' }
+                : { backgroundColor: 'var(--live-soft)', borderColor: 'var(--live)', color: 'var(--live)' }
+            }
           >
             {feedback.text}
           </p>
         )}
 
-        {/* Recent user picks */}
         {myPredictions.length > 0 && (
-          <div className="mt-4 border-t border-white/10 pt-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+          <div className="mt-4 pt-3 border-t border-[var(--border)]">
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
               Your Picks (Game {scorecard.gameId})
-            </h3>
-            <ul className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+            </p>
+            <ul className="space-y-1 max-h-40 overflow-y-auto">
               {[...myPredictions].reverse().map((p) => (
                 <li
                   key={p.id}
-                  className="flex items-center justify-between rounded-lg bg-white/[0.03] px-2.5 py-1.5 text-xs"
+                  className="flex items-center justify-between rounded-[6px] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs"
                 >
-                  <span className="font-mono text-slate-300">
-                    I{p.innings}·Ov {p.over} → <strong className="text-white">{p.bucket}</strong>
+                  <span className="font-mono text-[var(--ink-secondary)]">
+                    I{p.innings}·O{p.over} → <strong className="text-[var(--ink)]">{p.bucket}</strong>
                   </span>
-                  {p.pointsAwarded === null ? (
-                    <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">
-                      Pending
-                    </span>
-                  ) : (
-                    <span
-                      className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                        p.pointsAwarded === 10
-                          ? 'bg-emerald-500/20 text-emerald-300'
-                          : p.pointsAwarded === 3
-                            ? 'bg-amber-500/20 text-amber-300'
-                            : 'bg-white/10 text-slate-400'
-                      }`}
-                    >
-                      {p.actualRuns} runs · +{p.pointsAwarded}
-                    </span>
-                  )}
+                  <span className="font-mono text-[11px] font-semibold text-[var(--ink-muted)]">
+                    {p.pointsAwarded === null ? 'Pending' : `${p.actualRuns}r · +${p.pointsAwarded}`}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -201,61 +189,49 @@ export function PredictionsPanel({
         )}
       </section>
 
-      {/* Live Leaderboard */}
-      <section aria-label="Prediction leaderboard" className="rounded-2xl border border-white/10 bg-[#0e1524] overflow-hidden">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-          <div className="flex items-center gap-2">
-            <Award className="h-4 w-4 text-amber-400" aria-hidden="true" />
-            <h2 className="font-display text-sm font-semibold text-white">Live Leaderboard</h2>
-          </div>
-          <span className="font-mono text-[10px] text-slate-400">{leaderboard.length} fans</span>
+      <section aria-label="Leaderboard" className="card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
+          <h2 className="text-sm font-semibold text-[var(--ink)]">Leaderboard</h2>
+          <span className="font-mono text-[11px] text-[var(--ink-muted)]">{leaderboard.length} players</span>
         </div>
 
         {leaderboard.length === 0 ? (
-          <div className="px-4 py-8 text-center text-xs text-slate-400">
-            No predictions scored yet. Lock a pick for the next over to claim #1!
-          </div>
+          <p className="px-4 py-8 text-center text-xs text-[var(--ink-muted)]">
+            No scored predictions yet. Pick the next over to appear here.
+          </p>
         ) : (
-          <ol className="divide-y divide-white/5 max-h-64 overflow-y-auto">
-            {leaderboard.map((entry) => {
-              const isMe = user?.id === entry.userId;
-              return (
-                <li
-                  key={entry.userId}
-                  className={`flex items-center justify-between px-4 py-2.5 text-xs ${
-                    isMe ? 'bg-emerald-500/10' : ''
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span
-                      className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold ${
-                        entry.rank === 1
-                          ? 'bg-amber-400 text-slate-950'
-                          : entry.rank === 2
-                            ? 'bg-slate-300 text-slate-950'
-                            : entry.rank === 3
-                              ? 'bg-amber-700 text-amber-50'
-                              : 'bg-white/10 text-slate-300'
-                      }`}
-                    >
-                      {entry.rank}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate font-semibold text-slate-100">
-                        {entry.name} {isMe && <span className="text-emerald-400">(you)</span>}
-                      </p>
-                      <p className="text-[10px] text-slate-400 font-mono">
-                        {entry.exactHits} exact · {entry.closeHits} close · {entry.totalPredictions} picks
-                      </p>
-                    </div>
-                  </div>
-                  <span className="font-mono text-sm font-bold text-emerald-300 tabular-nums shrink-0">
-                    {entry.points} <span className="text-[10px] font-normal text-slate-400">pts</span>
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+          <table className="w-full text-left text-xs">
+            <thead className="bg-[var(--bg-subtle)] text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+              <tr>
+                <th className="px-4 py-2 w-10">#</th>
+                <th className="px-2 py-2">Fan</th>
+                <th className="px-2 py-2 text-right">Hits</th>
+                <th className="px-4 py-2 text-right">Pts</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border)]">
+              {leaderboard.map((entry) => {
+                const isMe = user?.id === entry.userId;
+                return (
+                  <tr
+                    key={entry.userId}
+                    style={{ backgroundColor: isMe ? 'var(--accent-soft)' : 'transparent' }}
+                  >
+                    <td className="px-4 py-2.5 font-mono font-bold text-[var(--ink-muted)]">{entry.rank}</td>
+                    <td className="px-2 py-2.5 font-semibold text-[var(--ink)]">
+                      {entry.name} {isMe && <span className="text-[10px] font-normal text-[var(--accent-ink)]">(you)</span>}
+                    </td>
+                    <td className="px-2 py-2.5 text-right font-mono text-[var(--ink-muted)]">
+                      {entry.exactHits}/{entry.closeHits}
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-mono font-bold text-[var(--ink)] tabular-nums">
+                      {entry.points}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         )}
       </section>
     </div>
