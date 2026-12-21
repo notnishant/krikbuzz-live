@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: INSTANCE_ID
+        value: render-1
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SIMULATOR_ENABLED
+        value: "true"
+      - key: SIMULATOR_INTERVAL_MS
+        value: "2600"
+      - key: DEMO_OVERS_PER_INNINGS
+        value: "10"
+      # Set these in Render Dashboard (free forever tiers):
+      # DATABASE_URL -> Neon Serverless Postgres connection string
+      # REDIS_URL    -> Upstash Redis TLS URL (optional, enables Redis pub/sub)
+      # GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY -> free LLM API key
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@krikbuzz.live
+      - key: ADMIN_PASSWORD
+        sync: false
