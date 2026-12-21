@@ -92,7 +92,7 @@ export function PredictionsPanel({
     <div className="space-y-4">
       <section aria-label="Over predictions" className="card p-4">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-          <h2 className="text-sm font-semibold text-[var(--ink)]">Next-Over Prediction</h2>
+          <h2 className="font-broadcast text-[18px] font-extrabold uppercase italic tracking-wide text-[var(--ink)]">Next-Over Prediction</h2>
           <span className="font-mono text-[10px] text-[var(--ink-muted)]">10 exact · 3 close</span>
         </div>
 
@@ -191,7 +191,7 @@ export function PredictionsPanel({
 
       <section aria-label="Leaderboard" className="card overflow-hidden">
         <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
-          <h2 className="text-sm font-semibold text-[var(--ink)]">Leaderboard</h2>
+          <h2 className="font-broadcast text-[18px] font-extrabold uppercase italic tracking-wide text-[var(--ink)]">Leaderboard</h2>
           <span className="font-mono text-[11px] text-[var(--ink-muted)]">{leaderboard.length} players</span>
         </div>
 

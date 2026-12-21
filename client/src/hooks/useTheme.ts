@@ -21,7 +21,7 @@ export function useTheme() {
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'light' ? '#f4f5f7' : '#101215');
+      meta.setAttribute('content', theme === 'light' ? '#f2f2ee' : '#0a0d0b');
     }
     try {
       localStorage.setItem(STORAGE_KEY, theme);

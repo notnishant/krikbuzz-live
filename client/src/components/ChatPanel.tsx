@@ -59,7 +59,7 @@ export function ChatPanel({ matchId, messages, onMessageSent, onRequireAuth }: C
   return (
     <section aria-label="Live fan chat" className="card flex h-[480px] flex-col overflow-hidden">
       <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
-        <h2 className="text-sm font-semibold text-[var(--ink)]">Fan Chat</h2>
+        <h2 className="font-broadcast text-[18px] font-extrabold uppercase italic tracking-wide text-[var(--ink)]">Fan Chat</h2>
         <span className="font-mono text-[10px] text-[var(--ink-muted)]">Moderated · 5 msgs / 10s</span>
       </div>
 

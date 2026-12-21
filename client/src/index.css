@@ -1,68 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-broadcast: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 /* ============================================================================
-   SportX (#5) & Juice Lab (#1) Light Theme  |  Detail Match (#6) Dark Theme
-   Flat hairline architecture — zero neon blobs, zero glass blur slop.
+   Editorial Sports Broadcast System
+   Light: Warm stadium paper (#f2f2ee) + Dark turf hero + Electric lime (#c8f23a)
+   Dark:  Night-turf obsidian (#0a0d0b) + Matte charcoal (#131714) + Lime accent
+   Inspired by SportX (#5), Fragstat (#2), TENOIS (#3), & Juice Lab (#1).
    ============================================================================ */
 
 :root,
 html[data-theme="light"] {
   color-scheme: light;
-  --bg-app: #f4f5f7;
+  --bg-app: #f2f2ee;
   --bg-surface: #ffffff;
-  --bg-subtle: #eff1f4;
-  --bg-sidebar: #ffffff;
-  --bg-hover: #f3f4f6;
-  --bg-ticker: #0d0f12;
-  --border: #e3e6ec;
-  --border-strong: #d1d5db;
-  --ink: #111315;
-  --ink-secondary: #4b5563;
-  --ink-muted: #6b7280;
-  --accent: #2563eb;
-  --accent-soft: #eff6ff;
-  --accent-ink: #1d4ed8;
-  --team-a: #2563eb;
+  --bg-subtle: #eaeae3;
+  --bg-sidebar: #111513;
+  --bg-hover: #f5f5f1;
+  --bg-ticker: #0b0e0c;
+  --border: #dadad2;
+  --border-strong: #bdbdb3;
+  --ink: #111412;
+  --ink-secondary: #3f4641;
+  --ink-muted: #68706a;
+  --accent: #0f1712;
+  --accent-soft: #ecf8be;
+  --accent-ink: #1a2e05;
+  --lime: #c8f23a;
+  --team-a: #1d4ed8;
   --team-b: #d97706;
-  --live: #dc2626;
-  --live-soft: #fef2f2;
+  --live: #e11d48;
+  --live-soft: #ffe4e6;
   --good: #15803d;
-  --good-soft: #f0fdf4;
+  --good-soft: #dcfce7;
   --warn: #b45309;
-  --warn-soft: #fffbeb;
-  --lime: #b7e325;
+  --warn-soft: #fef3c7;
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg-app: #101215;
-  --bg-surface: #181b20;
-  --bg-subtle: #20242b;
-  --bg-sidebar: #14171b;
-  --bg-hover: #242933;
-  --bg-ticker: #0b0d10;
-  --border: #262b33;
-  --border-strong: #343b46;
-  --ink: #f3f4f6;
-  --ink-secondary: #c2c8d1;
-  --ink-muted: #8b929e;
-  --accent: #3d68f5;
-  --accent-soft: rgba(61, 104, 245, 0.14);
-  --accent-ink: #8aa7ff;
-  --team-a: #3d68f5;
-  --team-b: #e5a00d;
-  --live: #ef4444;
-  --live-soft: rgba(239, 68, 68, 0.14);
-  --good: #22c55e;
-  --good-soft: rgba(34, 197, 94, 0.12);
-  --warn: #f59e0b;
-  --warn-soft: rgba(245, 158, 11, 0.12);
-  --lime: #c4f244;
+  --bg-app: #0a0d0b;
+  --bg-surface: #131714;
+  --bg-subtle: #1b211d;
+  --bg-sidebar: #0e1210;
+  --bg-hover: #212823;
+  --bg-ticker: #070908;
+  --border: #252c27;
+  --border-strong: #343e37;
+  --ink: #f4f5f2;
+  --ink-secondary: #c4cbc6;
+  --ink-muted: #849088;
+  --accent: #c8f23a;
+  --accent-soft: rgba(200, 242, 58, 0.14);
+  --accent-ink: #c8f23a;
+  --lime: #c8f23a;
+  --team-a: #3b82f6;
+  --team-b: #f59e0b;
+  --live: #f43f5e;
+  --live-soft: rgba(244, 63, 94, 0.16);
+  --good: #4ade80;
+  --good-soft: rgba(74, 222, 128, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
 }
 
 * {
@@ -79,6 +82,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.font-broadcast {
+  font-family: var(--font-broadcast);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -86,24 +93,28 @@ body {
 .card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .well {
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 7px;
 }
 
 .btn-primary {
-  background-color: var(--accent);
-  color: #ffffff;
-  border-radius: 8px;
-  font-weight: 600;
-  transition: opacity 150ms ease, background-color 150ms ease;
+  background-color: var(--lime);
+  color: #0e140a;
+  border-radius: 7px;
+  font-weight: 700;
+  border: 1px solid rgba(14, 20, 10, 0.12);
+  transition: filter 140ms ease, transform 120ms ease;
 }
 .btn-primary:hover:not(:disabled) {
-  opacity: 0.92;
+  filter: brightness(0.95);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
 }
 .btn-primary:disabled {
   opacity: 0.45;
@@ -114,32 +125,39 @@ body {
   background-color: var(--bg-subtle);
   color: var(--ink-secondary);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  transition: background-color 150ms ease, color 150ms ease;
+  border-radius: 7px;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .btn-ghost:hover:not(:disabled) {
   background-color: var(--bg-hover);
   color: var(--ink);
+  border-color: var(--border-strong);
 }
 
 .input-field {
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
   color: var(--ink);
-  border-radius: 8px;
-  transition: border-color 150ms ease;
+  border-radius: 7px;
+  transition: border-color 140ms ease;
 }
 .input-field::placeholder {
   color: var(--ink-muted);
 }
 .input-field:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--ink);
+}
+
+/* Always-dark architectural sidebar (Football Club Management #4 signature!) */
+.sidebar-shell {
+  background-color: var(--bg-sidebar);
+  color: #e6eae7;
 }
 
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+  50% { opacity: 0.35; }
 }
 .animate-live-dot {
   animation: pulse-dot 1.4s ease-in-out infinite;
@@ -161,6 +179,6 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--lime);
   outline-offset: 2px;
 }

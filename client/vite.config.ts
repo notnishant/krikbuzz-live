@@ -39,7 +39,10 @@ export default defineConfig({
       },
       workbox: {
         importScripts: ['/sw-push.js'],
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2}'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) =>

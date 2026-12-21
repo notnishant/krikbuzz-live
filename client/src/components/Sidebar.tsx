@@ -3,7 +3,6 @@ import {
   BarChart3,
   Bell,
   BellOff,
-  ListOrdered,
   LogOut,
   MessageSquare,
   Moon,
@@ -18,6 +17,7 @@ import type { Match, Scorecard } from '@krikbuzz/shared';
 import type { ConnectionState } from '../hooks/useMatchSocket';
 import type { Theme } from '../hooks/useTheme';
 import { useAuth } from '../hooks/useAuth';
+import { TeamCrest } from './TeamCrest';
 
 export type MatchTab = 'overview' | 'commentary' | 'scorecard' | 'predictions' | 'chat' | 'ask';
 
@@ -38,7 +38,7 @@ interface SidebarProps {
 }
 
 const NAV_ITEMS: Array<{ id: MatchTab; label: string; icon: typeof Activity }> = [
-  { id: 'overview', label: 'Match Overview', icon: Activity },
+  { id: 'overview', label: 'Overview', icon: Activity },
   { id: 'commentary', label: 'Commentary', icon: Radio },
   { id: 'scorecard', label: 'Scorecard', icon: BarChart3 },
   { id: 'predictions', label: 'Predictions', icon: Target },
@@ -46,6 +46,10 @@ const NAV_ITEMS: Array<{ id: MatchTab; label: string; icon: typeof Activity }> =
   { id: 'ask', label: 'Ask Match', icon: Search },
 ];
 
+/**
+ * Dual-tone dark architectural sidebar (inspired by Nixtio #4 & SportX #5).
+ * Stays sleek matte charcoal-forest even in Light Mode, anchoring the warm paper canvas!
+ */
 export function Sidebar({
   activeTab,
   onSelectTab,
@@ -66,44 +70,41 @@ export function Sidebar({
   return (
     <aside
       aria-label="Primary navigation"
-      className="hidden lg:flex lg:w-[232px] lg:shrink-0 lg:flex-col lg:sticky lg:top-0 lg:h-screen border-r border-[var(--border)] bg-[var(--bg-sidebar)]"
+      className="sidebar-shell hidden lg:flex lg:w-[228px] lg:shrink-0 lg:flex-col lg:sticky lg:top-0 lg:h-screen border-r border-white/10"
     >
-      {/* Brand mark */}
-      <div className="flex items-center justify-between px-4 h-14 border-b border-[var(--border)]">
-        <div className="flex items-center gap-2.5">
+      {/* Broadcast Brand Wordmark */}
+      <div className="flex items-center justify-between px-4 h-14 border-b border-white/10">
+        <div className="flex items-center gap-2">
           <span
-            className="inline-flex h-7 w-7 items-center justify-center rounded-[7px] text-xs font-extrabold text-white"
-            style={{ backgroundColor: 'var(--accent)' }}
+            className="inline-flex h-6 w-6 items-center justify-center rounded-[5px] font-broadcast text-[17px] font-extrabold italic leading-none text-[#0e140a]"
+            style={{ backgroundColor: 'var(--lime)' }}
           >
             K
           </span>
-          <span className="text-[15px] font-bold tracking-tight text-[var(--ink)]">
-            Krikbuzz
+          <span className="font-broadcast text-[21px] font-extrabold uppercase italic tracking-wide text-white leading-none">
+            Krik<span style={{ color: 'var(--lime)' }}>buzz</span>
           </span>
         </div>
         <span
           className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider"
           style={{
-            backgroundColor: connectionState === 'live' ? 'var(--live-soft)' : 'var(--bg-subtle)',
-            color: connectionState === 'live' ? 'var(--live)' : 'var(--ink-muted)',
+            backgroundColor: connectionState === 'live' ? 'rgba(244,63,94,0.2)' : 'rgba(255,255,255,0.08)',
+            color: connectionState === 'live' ? '#fda4af' : '#9ca3af',
           }}
           role="status"
         >
           <span
-            className={`h-1.5 w-1.5 rounded-full ${connectionState === 'live' ? 'animate-live-dot' : ''}`}
-            style={{
-              backgroundColor: connectionState === 'live' ? 'var(--live)' : 'var(--ink-muted)',
-            }}
+            className={`h-1.5 w-1.5 rounded-full ${connectionState === 'live' ? 'bg-rose-500 animate-live-dot' : 'bg-zinc-500'}`}
           />
-          {connectionState === 'live' ? 'LIVE' : connectionState === 'replaying' ? 'SYNC' : 'OFF'}
+          {connectionState === 'live' ? 'LIVE' : 'SYNC'}
         </span>
       </div>
 
-      {/* Navigation */}
+      {/* Navigation Links */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
         <div>
-          <p className="px-2.5 mb-2 text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-muted)]">
-            Navigation
+          <p className="px-2.5 mb-2 font-mono text-[9px] font-semibold uppercase tracking-widest text-zinc-500">
+            Match Centre
           </p>
           <nav className="space-y-0.5">
             {NAV_ITEMS.map((item) => {
@@ -115,10 +116,10 @@ export function Sidebar({
                   type="button"
                   onClick={() => onSelectTab(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className="flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-[13px] font-medium transition-colors"
+                  className="flex w-full items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-[13px] font-semibold transition-colors"
                   style={{
-                    backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
-                    color: active ? 'var(--accent-ink)' : 'var(--ink-secondary)',
+                    backgroundColor: active ? '#c8f23a' : 'transparent',
+                    color: active ? '#0e140a' : '#c6cdc8',
                   }}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -129,109 +130,111 @@ export function Sidebar({
           </nav>
         </div>
 
-        {/* Live Matches List (Detail Match #6 inspired) */}
+        {/* Live Match Card with Crests */}
         <div>
-          <p className="px-2.5 mb-2 text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-muted)]">
-            Live Matches
+          <p className="px-2.5 mb-2 font-mono text-[9px] font-semibold uppercase tracking-widest text-zinc-500">
+            Now Playing
           </p>
-          <div className="rounded-[8px] border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
-            <div className="flex items-center justify-between text-[10px] font-mono text-[var(--ink-muted)]">
-              <span className="inline-flex items-center gap-1 font-semibold text-[var(--live)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--live)] animate-live-dot" />
+          <div className="rounded-[8px] border border-white/10 bg-white/[0.04] p-3">
+            <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-zinc-400">
+              <span className="inline-flex items-center gap-1 font-bold text-[#c8f23a]">
+                <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-live-dot" />
                 {match?.format ?? 'T10'} · G{scorecard?.gameId ?? 1}
               </span>
-              <span>{viewers} online</span>
+              <span>{viewers} live</span>
             </div>
-            <p className="mt-1.5 text-xs font-semibold text-[var(--ink)]">
-              {match ? `${match.teamA.shortName} vs ${match.teamB.shortName}` : 'IND vs AUS'}
-            </p>
-            <p className="mt-0.5 font-mono text-[11px] text-[var(--ink-secondary)] tabular-nums">
-              {scorecard
-                ? `${scorecard.battingTeam.shortName} ${scorecard.runs}/${scorecard.wickets} (${scorecard.overs})`
-                : 'Loading…'}
-            </p>
-            <p className="mt-1 font-mono text-[10px] text-[var(--ink-muted)]">
-              seq #{lastSeq}
-            </p>
+
+            <div className="mt-2.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <TeamCrest code={match?.teamA.shortName ?? 'IND'} size={22} />
+                <span className="font-broadcast text-[15px] font-bold uppercase tracking-wide text-white">
+                  {match?.teamA.shortName ?? 'IND'}
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-zinc-500">VS</span>
+              <div className="flex items-center gap-1.5">
+                <span className="font-broadcast text-[15px] font-bold uppercase tracking-wide text-white">
+                  {match?.teamB.shortName ?? 'AUS'}
+                </span>
+                <TeamCrest code={match?.teamB.shortName ?? 'AUS'} size={22} />
+              </div>
+            </div>
+
+            <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px] tabular-nums">
+              <span className="font-bold text-white">
+                {scorecard ? `${scorecard.battingTeam.shortName} ${scorecard.runs}/${scorecard.wickets}` : '—'}
+              </span>
+              <span className="text-zinc-400">#{lastSeq}</span>
+            </div>
           </div>
         </div>
 
-        {/* Quick Controls */}
+        {/* Display & Alert Toggles */}
         <div>
-          <p className="px-2.5 mb-2 text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-muted)]">
-            Preferences
+          <p className="px-2.5 mb-2 font-mono text-[9px] font-semibold uppercase tracking-widest text-zinc-500">
+            Controls
           </p>
           <div className="space-y-1">
             <button
               type="button"
               onClick={onToggleTheme}
-              className="flex w-full items-center justify-between rounded-[8px] px-2.5 py-2 text-[13px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
+              className="flex w-full items-center justify-between rounded-[7px] px-2.5 py-2 text-[12px] font-medium text-zinc-300 hover:bg-white/[0.06] hover:text-white"
             >
               <span className="inline-flex items-center gap-2.5">
-                {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-                {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
+                {theme === 'light' ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5 text-[#c8f23a]" />}
+                Canvas Theme
               </span>
-              <span className="font-mono text-[10px] text-[var(--ink-muted)] uppercase">
+              <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-white">
                 {theme}
               </span>
             </button>
+
             {pushSupported && (
               <button
                 type="button"
                 onClick={onTogglePush}
-                className="flex w-full items-center justify-between rounded-[8px] px-2.5 py-2 text-[13px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
+                className="flex w-full items-center justify-between rounded-[7px] px-2.5 py-2 text-[12px] font-medium text-zinc-300 hover:bg-white/[0.06] hover:text-white"
               >
                 <span className="inline-flex items-center gap-2.5">
-                  {pushSubscribed ? <Bell className="h-4 w-4 text-[var(--good)]" /> : <BellOff className="h-4 w-4" />}
+                  {pushSubscribed ? <Bell className="h-3.5 w-3.5 text-[#c8f23a]" /> : <BellOff className="h-3.5 w-3.5" />}
                   Wicket Alerts
                 </span>
-                <span className="font-mono text-[10px] text-[var(--ink-muted)] uppercase">
+                <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-white">
                   {pushSubscribed ? 'ON' : 'OFF'}
                 </span>
               </button>
             )}
-            <div className="flex items-center justify-between px-2.5 py-1.5 text-[11px] text-[var(--ink-muted)]">
-              <span className="inline-flex items-center gap-2">
-                <ListOrdered className="h-3.5 w-3.5" />
-                Replay Ready
-              </span>
-              <span className="font-mono text-[10px]">WS</span>
-            </div>
           </div>
         </div>
       </div>
 
-      {/* Footer User Card */}
-      <div className="border-t border-[var(--border)] p-3">
+      {/* User Footer */}
+      <div className="border-t border-white/10 p-3">
         {user ? (
-          <div className="flex items-center justify-between gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-2">
+          <div className="flex items-center justify-between gap-2 rounded-[7px] border border-white/10 bg-white/[0.05] px-2.5 py-2">
             <div className="flex items-center gap-2 min-w-0">
               <span
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
-                style={{ backgroundColor: user.role === 'admin' ? '#b45309' : 'var(--accent)' }}
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] text-[#0e140a]"
+                style={{ backgroundColor: user.role === 'admin' ? '#fbbf24' : '#c8f23a' }}
               >
                 {user.role === 'admin' ? <ShieldCheck className="h-3.5 w-3.5" /> : <UserIcon className="h-3.5 w-3.5" />}
               </span>
               <div className="min-w-0">
-                <p className="truncate text-xs font-semibold text-[var(--ink)]">{user.name}</p>
-                <p className="text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">{user.role}</p>
+                <p className="truncate text-xs font-bold text-white">{user.name}</p>
+                <p className="font-mono text-[9px] uppercase tracking-wider text-zinc-400">{user.role}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={logout}
               aria-label="Sign out"
-              className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--live)]"
+              className="rounded p-1 text-zinc-400 hover:bg-white/10 hover:text-rose-400"
             >
               <LogOut className="h-3.5 w-3.5" />
             </button>
           </div>
         ) : (
-          <button
-            type="button"
-            onClick={onOpenAuth}
-            className="btn-primary w-full py-2 text-xs"
-          >
+          <button type="button" onClick={onOpenAuth} className="btn-primary w-full py-2 text-xs uppercase tracking-wide">
             Sign in / Join
           </button>
         )}

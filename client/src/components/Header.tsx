@@ -33,12 +33,12 @@ export function Header({
     <header className="sticky top-0 z-30 flex h-13 items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-surface)] px-3 lg:hidden">
       <div className="flex items-center gap-2 min-w-0">
         <span
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] text-xs font-extrabold text-white"
-          style={{ backgroundColor: 'var(--accent)' }}
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] font-broadcast text-[17px] font-extrabold italic leading-none text-[#0e140a]"
+          style={{ backgroundColor: 'var(--lime)' }}
         >
           K
         </span>
-        <span className="whitespace-nowrap text-sm font-bold tracking-tight text-[var(--ink)]">
+        <span className="whitespace-nowrap font-broadcast text-[20px] font-extrabold uppercase italic tracking-wide text-[var(--ink)]">
           Krikbuzz
         </span>
         <span

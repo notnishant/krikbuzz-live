@@ -59,11 +59,11 @@ export function BallFeed({ balls, summaries, compact = false }: BallFeedProps) {
 
       {/* Center-Spine / Editorial Ball-by-Ball Timeline (Detail Match #6 inspired) */}
       <section aria-label="Ball by ball commentary" className="card overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
-          <h2 className="text-sm font-semibold text-[var(--ink)]">
-            {compact ? 'Recent Events & Commentary' : 'Ball-by-Ball Commentary'}
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2.5">
+          <h2 className="font-broadcast text-[18px] font-extrabold uppercase italic tracking-wide text-[var(--ink)]">
+            {compact ? 'Recent Commentary' : 'Ball-by-Ball Commentary'}
           </h2>
-          <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
             {displayBalls.length} balls
           </span>
         </div>

@@ -13,6 +13,7 @@ import { AskPanel } from './components/AskPanel';
 import { AuthModal } from './components/AuthModal';
 import { BallFeed } from './components/BallFeed';
 import { ChatPanel } from './components/ChatPanel';
+import { CricketPitchMap } from './components/CricketPitchMap';
 import { Header } from './components/Header';
 import { PredictionsPanel } from './components/PredictionsPanel';
 import { Scoreboard } from './components/Scoreboard';
@@ -159,7 +160,7 @@ export function App() {
 
               <AdminControls matchId={matchId} />
 
-              {/* OVERVIEW TAB — Direct Detail Match (#6) 60/40 Asymmetric Bento */}
+              {/* OVERVIEW TAB — Editorial Broadcast Bento + Live Cricket Field Map */}
               {activeTab === 'overview' && (
                 <div className="grid gap-4 lg:grid-cols-12">
                   <div className="space-y-4 lg:col-span-7">
@@ -167,6 +168,10 @@ export function App() {
                     <BallFeed balls={live.balls} summaries={live.summaries} compact />
                   </div>
                   <div className="space-y-4 lg:col-span-5">
+                    <CricketPitchMap
+                      balls={live.balls}
+                      battingCode={live.scorecard.battingTeam.shortName}
+                    />
                     <TopStatsCard scorecard={live.scorecard} />
                     <CreaseCard scorecard={live.scorecard} />
                     <PredictionsPanel

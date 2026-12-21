@@ -33,7 +33,9 @@ export function MomentumCard({ scorecard }: { scorecard: Scorecard }) {
   return (
     <section className="card p-4" aria-label="Over momentum chart">
       <div className="flex items-center justify-between gap-2 mb-3">
-        <h2 className="text-sm font-semibold text-[var(--ink)]">Over Momentum</h2>
+        <h2 className="font-broadcast text-[18px] font-extrabold uppercase italic tracking-wide text-[var(--ink)]">
+          Over Momentum
+        </h2>
         <div className="flex items-center gap-3 text-[11px] text-[var(--ink-muted)]">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: 'var(--team-a)' }} />
@@ -91,7 +93,7 @@ export function MomentumCard({ scorecard }: { scorecard: Scorecard }) {
 
               <div className="my-0.5 h-px w-full bg-[var(--border-strong)]" />
 
-              <div className="flex h-14 w-full flex-col items-center justify-start gap-0.5">
+              <div className="flex h-16 w-full flex-col items-center justify-start gap-0.5 pb-1">
                 {o2 ? (
                   <>
                     <div
@@ -134,7 +136,7 @@ export function TopStatsCard({ scorecard }: { scorecard: Scorecard }) {
     return (
       <section className="card p-4" aria-label="Innings summary stats">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-semibold text-[var(--ink)]">Top Stats</h2>
+          <h2 className="font-broadcast text-[18px] font-extrabold uppercase italic tracking-wide text-[var(--ink)]">Top Stats</h2>
           <span className="font-mono text-[11px] text-[var(--ink-muted)]">{inn1.battingTeam.shortName} Inn 1</span>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
@@ -170,7 +172,7 @@ export function TopStatsCard({ scorecard }: { scorecard: Scorecard }) {
   return (
     <section className="card p-4" aria-label="Team comparison stats">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-sm font-semibold text-[var(--ink)]">Top Stats</h2>
+        <h2 className="font-broadcast text-[18px] font-extrabold uppercase italic tracking-wide text-[var(--ink)]">Top Stats</h2>
         <span className="font-mono text-[10px] text-[var(--ink-muted)]">
           {inn1.battingTeam.shortName} vs {inn2.battingTeam.shortName}
         </span>
@@ -217,7 +219,7 @@ export function CreaseCard({ scorecard }: { scorecard: Scorecard }) {
   return (
     <section className="card p-4" aria-label="Current batters and bowler">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-sm font-semibold text-[var(--ink)]">At the Crease</h2>
+        <h2 className="font-broadcast text-[18px] font-extrabold uppercase italic tracking-wide text-[var(--ink)]">At the Crease</h2>
         <span className="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
           P&apos;ship {scorecard.currentPartnershipRuns} ({scorecard.currentPartnershipBalls})
         </span>
